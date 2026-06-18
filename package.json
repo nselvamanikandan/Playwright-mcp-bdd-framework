@@ -1,0 +1,49 @@
+{
+  "name": "playwright-cucumber-bdd-framework",
+  "version": "1.0.0",
+  "description": "Production-ready Automation Testing Framework using Playwright, JavaScript and BDD Cucumber with Page Object Model.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "pretest": "node -e \"['reports','screenshots','videos'].forEach(d=>require('fs').mkdirSync(d,{recursive:true}))\"",
+    "test": "cucumber-js",
+    "test:qa": "cross-env ENV=qa cucumber-js",
+    "test:uat": "cross-env ENV=uat cucumber-js",
+    "test:prod": "cross-env ENV=prod cucumber-js",
+    "test:dev": "cross-env ENV=dev cucumber-js",
+    "test:chrome": "cross-env ENV=qa BROWSER=chrome cucumber-js",
+    "test:firefox": "cross-env ENV=qa BROWSER=firefox cucumber-js",
+    "test:edge": "cross-env ENV=qa BROWSER=edge cucumber-js",
+    "test:parallel": "cross-env ENV=qa cucumber-js --parallel 4",
+    "test:smoke": "cross-env ENV=qa cucumber-js --tags @smoke",
+    "test:regression": "cross-env ENV=qa cucumber-js --tags @regression",
+    "report": "node utils/reportGenerator.js",
+    "posttest": "npm run report",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "install:browsers": "playwright install"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "automation",
+    "javascript",
+    "pom"
+  ],
+  "author": "QA Automation Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.57.1",
+    "eslint-plugin-cucumber": "^2.0.0"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.52.0",
+    "dotenv": "^16.5.0",
+    "multiple-cucumber-html-reporter": "^3.9.2",
+    "playwright": "^1.52.0",
+    "winston": "^3.17.0"
+  }
+}

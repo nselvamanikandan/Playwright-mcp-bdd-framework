@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Test artifacts
+reports/
+screenshots/
+videos/
+test-results/
+playwright-report/
+
+# Environment secrets (commit .env.* templates only if they contain no secrets)
+.env
+.env.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db
